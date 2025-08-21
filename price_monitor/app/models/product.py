@@ -7,8 +7,8 @@ class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
-    url = Column(String, unique=True, index=True, nullable=False)
-    name = Column(String, nullable=True)
+    url = Column(String(2048), unique=True, index=True, nullable=False)
+    name = Column(String(255), nullable=True)
     current_price = Column(Float, nullable=True)
     last_checked = Column(DateTime(timezone=True), server_default=func.now())
     
