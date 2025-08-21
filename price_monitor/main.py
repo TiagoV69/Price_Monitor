@@ -1,4 +1,8 @@
 from fastapi import FastAPI
+from app.core.database import create_db_and_tables
+
+# Llama a la función para crear las tablas al iniciar la aplicación
+create_db_and_tables()
 
 #    Creamos una instancia de la aplicacion FastAPI
 #    Esta instancia sera el punto principal de interaccion para crear toda la API.
