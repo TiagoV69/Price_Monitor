@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.core.database import create_db_and_tables
-from app.api.endpoints import user, product 
+from app.api.endpoints import user, product, alert
 
 # Llama a la función para crear las tablas al iniciar la aplicación
 create_db_and_tables()
@@ -16,6 +16,7 @@ app = FastAPI(title="Price Monitor API",
 # y los etiquetamos como "Users" en la documentacion.
 app.include_router(user.router, prefix="/users", tags=["Users"])
 app.include_router(product.router, prefix="/products", tags=["Products"])
+app.include_router(alert.router, prefix="/alerts", tags=["Alerts"])
 
 # Definir un endpoint para la ruta raíz ("/")
 # El decorador @app.get("/") le dice a FastAPI que esta función
